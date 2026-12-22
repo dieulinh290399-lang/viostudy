@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VioStudy học tiếng Anh</title>
+<meta name="claude:search" content="Trang học tiếng Anh cho người Việt với ngữ pháp, từ vựng dạng thẻ lật, ôn tập, luyện nghe chép chính tả và luyện nói có chấm điểm bằng micro. Có bảng phiên âm IPA 44 âm với ví dụ và chấm điểm phát âm. Giao diện màu tím pastel và vàng, giống một ứng dụng học ngôn ngữ kiểu flashcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;
+--bg:#faf7ff;--ink:#2b1a4f;--mute:#67578a;
+--p:#7a5cc9;--p2:#efe8fd;--p3:#d6c6f7;
+--band:#dccdfa;
+--y:#ffd966;--y2:#fff5d1;
+--bad:#cc3f57;
+--card:#ffffff;--line:#e6dbfa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.brand,button,.tab{font-family:Lexend,"Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.purple{background:var(--band);color:var(--ink)}
+.purple .mute{color:#5b4a80}
+.mute{color:var(--mute)}
+button{font:500 16px Lexend,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:var(--p);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button.y{background:var(--y);color:#1d1036}
+button.o{background:transparent;color:inherit;border-color:currentColor}
+button.s{min-height:36px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+input,select{font:16px "Noto Sans",system-ui,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--band);color:var(--ink);padding:8px max(5vw,16px);border-bottom:3px solid var(--y)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--y);display:grid;place-items:center;color:#5b3fb0;font-style:normal}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tab{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.tab:hover{background:#ffffff88}
+.tab.on{background:#fff;color:var(--p);box-shadow:inset 0 -3px 0 var(--y)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero svg{width:100%;height:auto;max-height:420px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.stats b{display:block;font:800 36px/1 Lexend,sans-serif;color:#5b3fb0;text-decoration:underline 6px var(--y);text-underline-offset:6px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+a.card{color:inherit;text-decoration:none;display:block;transition:transform .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--p3)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--p2);display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:26px;height:26px;stroke:var(--p);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:8px;border-radius:9px;background:var(--p2);overflow:hidden;margin-top:12px}
+.bar span{display:block;height:100%;background:var(--y)}
+/* layouts */
+.split{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
+.list{display:flex;flex-direction:column;gap:6px}
+.list button{background:var(--p2);color:var(--ink);text-align:left;font-weight:500}
+.list button.on{background:var(--p);color:#fff}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--y2);font-size:13px;font-weight:700;color:var(--ink)}
+.formula{background:var(--y2);border-radius:12px;padding:12px 16px;font-family:Lexend,sans-serif;font-weight:500;margin:10px 0}
+ul.ex{padding-left:20px;margin:6px 0 14px}
+ul.ex li{margin:4px 0}
+.q{border-top:2px dashed var(--line);padding-top:14px;margin-top:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{background:var(--p2);color:var(--ink)}
+.opts button.ok{background:var(--p);color:#fff}
+.opts button.no{background:var(--bad);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* roadmap */
+.road{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.road::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:4px;background:repeating-linear-gradient(var(--p3) 0 10px,transparent 10px 18px)}
+.stage{margin:28px 0 8px 72px;font:700 18px Lexend,sans-serif;color:var(--p)}
+.node{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;margin:10px 0}
+.num{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 19px Lexend,sans-serif;background:var(--card);border:3px solid var(--p3);color:var(--p);position:relative;z-index:1}
+.node.done .num{background:var(--p);color:#fff;border-color:var(--p)}
+.node.next .num{background:var(--y);border-color:var(--y);color:var(--ink)}
+.node.lock .num{background:#f1ecf8;color:#a59bbd;border-color:#e2d9f0}
+.lcard{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;text-align:left;color:var(--ink);width:100%}
+.road button.lcard{background:var(--card);color:var(--ink);border:2px solid var(--line);font:inherit;min-height:auto;cursor:pointer}
+.road button.lcard:hover{border-color:var(--p)}
+.node.next .lcard{border-color:var(--y)!important;box-shadow:0 0 0 4px var(--y2)}
+.node.lock .lcard{background:transparent;border-style:dashed;color:var(--mute)}
+.lcard small{display:block;color:var(--mute);font-size:13px}
+.lcard b{font:700 18px/1.3 Lexend,sans-serif;display:block}
+.lside{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.go{color:var(--p);font:700 14px Lexend,sans-serif}
+.stars span{color:var(--p3);font-size:20px}.stars span.on{color:#e0b43a}
+/* flashcard */
+.fc{perspective:1200px;max-width:520px;margin:0 auto;cursor:pointer}
+.fc-in{position:relative;height:280px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;backface-visibility:hidden}
+.fc-f{background:var(--band);color:var(--ink);border-bottom:8px solid var(--y)}
+.fc-b{background:var(--y);color:#1d1036;transform:rotateY(180deg)}
+.fc-f b{font:800 clamp(32px,6vw,48px)/1.1 Lexend,sans-serif}
+.ipa{font-family:"Noto Sans","Segoe UI",sans-serif;opacity:.9}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--p2);color:var(--ink);min-height:36px;padding:6px 12px;font-size:14px;border-radius:99px}
+.chip.on{background:var(--p);color:#fff}
+/* scoring */
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--y) calc(var(--v)*1%),var(--p2) 0);flex:none}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 30px Lexend,sans-serif}
+.meters{flex:1;min-width:200px}
+.meter{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.words{font:500 20px/1.8 Lexend,sans-serif;margin:10px 0}
+.words .ok{color:var(--p);font-weight:700}
+.words .miss{color:var(--bad);text-decoration:underline wavy}
+.mic{width:76px;height:76px;border-radius:50%;padding:0;background:var(--y);color:#1d1036;display:grid;place-items:center;flex:none}
+.mic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mic.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #cc3f5733}}
+.note{background:var(--y2);border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
+.target{font:700 clamp(22px,3.5vw,30px)/1.35 Lexend,sans-serif;margin:8px 0}
+/* ipa */
+.ipagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:8px 0 22px}
+.sym{min-height:72px;padding:6px;border-radius:14px;background:var(--p2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sym b{font:700 24px "Noto Sans","Segoe UI",sans-serif}
+.sym small{font-size:13px;opacity:.8;font-family:"Noto Sans",sans-serif;font-weight:400}
+.sym.on{background:var(--p);color:#fff;outline:3px solid var(--y)}
+.sym.done{box-shadow:inset 0 -5px 0 var(--y)}
+.bigsym{font:700 72px/1 "Noto Sans","Segoe UI",sans-serif;color:var(--y)}
+.exw{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}
+.exw .card{padding:14px}
+.exw b{font:700 22px Lexend,sans-serif}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.dict{font:500 18px/1.8 Lexend,sans-serif}
+.dict .no{color:var(--bad);text-decoration:line-through}
+.dict .add{color:var(--p);font-weight:700}
+footer{font-size:14px}
+.hide{display:none!important}
+@media(max-width:820px){.hero,.split{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:260px}.list{flex-direction:row;overflow-x:auto}.list button{flex:none}#ipabody{position:static!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#home"><i>V</i>VioStudy</a>
+<nav id="nav">
+<a class="tab" href="#home">Trang chủ</a>
+<a class="tab" href="#grammar">Ngữ pháp</a>
+<a class="tab" href="#vocab">Từ vựng</a>
+<a class="tab" href="#review">Ôn tập</a>
+<a class="tab" href="#listening">Luyện nghe</a>
+<a class="tab" href="#speaking">Luyện nói</a>
+<a class="tab" href="#ipa">Phát âm IPA</a>
+</nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="v-home" class="view">
+<div class="band purple"><div class="wrap hero">
+<div>
+<h1>Học tiếng Anh mỗi ngày, nói tự tin hơn</h1>
+<p class="mute">Ngữ pháp, từ vựng, nghe, nói và phát âm IPA ở cùng một chỗ. Nói vào micro, trang sẽ chấm điểm và chỉ ra từ bạn đọc chưa rõ.</p>
+<div class="stats" id="stats"></div>
+<div class="row"><button class="y" onclick="location.hash='speaking'">Luyện nói ngay</button><button class="o" onclick="location.hash='ipa'">Học bảng IPA</button></div>
+</div>
+<svg viewBox="0 0 420 360" role="img" aria-label="Micro thu âm với sóng âm và các ký hiệu IPA">
+<ellipse cx="210" cy="330" rx="120" ry="14" fill="#7a5cc944"/>
+<circle cx="210" cy="170" r="150" fill="#cbb6f5"/>
+<circle cx="210" cy="170" r="112" fill="#b9a0ef"/>
+<path d="M70 170c0-60 30-100 30-100M350 170c0-60-30-100-30-100M40 170c0-80 40-130 40-130M380 170c0-80-40-130-40-130" stroke="#ffd966" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>
+<rect x="166" y="60" width="88" height="150" rx="44" fill="#ffd966"/>
+<rect x="166" y="60" width="40" height="150" rx="20" fill="#fff0b8"/>
+<path d="M180 92h60M180 116h60M180 140h60M180 164h60" stroke="#e0b43a" stroke-width="5" stroke-linecap="round"/>
+<path d="M138 170c0 44 32 76 72 76s72-32 72-76" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="203" y="246" width="14" height="52" fill="#fff"/>
+<rect x="160" y="296" width="100" height="16" rx="8" fill="#fff"/>
+<g font-family="Noto Sans, Segoe UI, sans-serif" font-weight="700">
+<g transform="translate(40 40) rotate(-8)"><rect width="74" height="50" rx="14" fill="#fff"/><text x="37" y="34" font-size="26" text-anchor="middle" fill="#5b3fb0">/θ/</text></g>
+<g transform="translate(318 34) rotate(7)"><rect width="74" height="50" rx="14" fill="#ffd966"/><text x="37" y="34" font-size="26" text-anchor="middle" fill="#5b3fb0">/æ/</text></g>
+<g transform="translate(26 236) rotate(6)"><rect width="74" height="50" rx="14" fill="#ffd966"/><text x="37" y="34" font-size="26" text-anchor="middle" fill="#5b3fb0">/ʃ/</text></g>
+<g transform="translate(322 236) rotate(-6)"><rect width="78" height="50" rx="14" fill="#fff"/><text x="39" y="34" font-size="26" text-anchor="middle" fill="#5b3fb0">/iː/</text></g>
+</g>
+</svg>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Chọn mục để học</h2>
+<p class="mute">Tiến độ được lưu trên trình duyệt này.</p>
+<div class="grid" id="homecards"></div>
+</div></div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="v-grammar" class="view hide"><div class="band"><div class="wrap">
+<div id="gpath">
+<div class="row" style="justify-content:space-between;align-items:end">
+<div><h2>Lộ trình ngữ pháp</h2><p class="mute">25 chặng từ A1 đến B1. Mỗi chặng có bài học và 4 câu kiểm tra; đạt ít nhất 1 sao để mở chặng tiếp theo.</p></div>
+<label class="row" for="gfree" style="gap:8px;cursor:pointer"><input type="checkbox" id="gfree" style="width:22px;min-height:22px"> Mở khoá tất cả</label>
+</div>
+<div class="card" id="gprog" style="margin-top:12px"></div>
+<ol class="road" id="groad"></ol>
+</div>
+<div id="glesson" class="hide"></div>
+</div></div></section>
+
+<!-- VOCAB -->
+<section id="v-vocab" class="view hide"><div class="band"><div class="wrap">
+<h2>Từ vựng</h2>
+<p class="mute">Bấm vào thẻ để lật. Nghe phát âm, rồi đánh dấu đã thuộc hay chưa.</p>
+<div class="chips" id="vtopics"></div>
+<div style="margin:22px 0">
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Lật thẻ">
+<div class="fc-in"><div class="fc-f" id="fcf"></div><div class="fc-b" id="fcb"></div></div>
+</div>
+</div>
+<div class="row" style="justify-content:center">
+<button class="o s" id="vprev">Trước</button>
+<button class="s" id="vsay">Nghe</button>
+<button class="s" id="vno">Chưa thuộc</button>
+<button class="y s" id="vyes">Đã thuộc</button>
+<button class="o s" id="vnext">Sau</button>
+</div>
+<p class="mute" style="text-align:center;margin-top:10px" id="vpos"></p>
+<h3 style="margin-top:28px">Danh sách từ trong chủ đề</h3>
+<div class="scroll"><table class="stack" id="vtable"></table></div>
+</div></div></section>
+
+<!-- REVIEW -->
+<section id="v-review" class="view hide"><div class="band"><div class="wrap">
+<h2>Ôn tập</h2>
+<p class="mute">Bài kiểm tra trộn 10 câu từ ngữ pháp và từ vựng. Từ bạn đánh dấu "chưa thuộc" sẽ được ưu tiên.</p>
+<div class="split">
+<div class="card">
+<h3>Kết quả gần đây</h3>
+<div id="rhist" class="mute">Chưa có bài nào.</div>
+<button class="y" id="rstart" style="margin-top:12px;width:100%">Bắt đầu bài mới</button>
+</div>
+<div class="card" id="rbody"></div>
+</div>
+</div></div></section>
+
+<!-- LISTENING -->
+<section id="v-listening" class="view hide"><div class="band"><div class="wrap">
+<h2>Luyện nghe</h2>
+<p class="mute">Nghe câu và gõ lại (chép chính tả), hoặc nghe từ và chọn đáp án đúng.</p>
+<div class="row" style="margin-bottom:16px">
+<div class="chips"><button class="chip on" id="lm1">Chép chính tả</button><button class="chip" id="lm2">Nghe chọn từ</button></div>
+<label class="row" style="gap:6px;margin-left:auto">Tốc độ <select id="lrate" style="width:auto"><option value="0.7">Chậm</option><option value="0.9" selected>Vừa</option><option value="1.1">Nhanh</option></select></label>
+</div>
+<div class="card" id="lbody"></div>
+</div></div></section>
+
+<!-- SPEAKING -->
+<section id="v-speaking" class="view hide"><div class="band"><div class="wrap">
+<h2>Luyện nói</h2>
+<p class="mute">Bấm micro và đọc to câu mẫu. Trang chấm độ chính xác, độ trôi chảy và độ rõ, rồi tô màu từ bạn đọc thiếu hoặc sai.</p>
+<div class="chips" style="margin-bottom:16px"><button class="chip on" id="sm1">Đọc theo câu</button><button class="chip" id="sm2">Trả lời câu hỏi</button></div>
+<div class="note hide" id="snote"></div>
+<div class="card" id="sbody"></div>
+</div></div></section>
+
+<!-- IPA -->
+<section id="v-ipa" class="view hide">
+<div class="band purple"><div class="wrap">
+<h2>Bảng phiên âm IPA</h2>
+<p class="mute">44 âm tiếng Anh (giọng Anh–Anh). Bấm vào một âm để xem cách đặt miệng, nghe ví dụ và chấm điểm phát âm. Âm có gạch vàng là âm bạn đã đạt từ 80 điểm.</p>
+</div></div>
+<div class="band"><div class="wrap split">
+<div id="ipachart"></div>
+<div class="card" id="ipabody" style="position:sticky;top:90px"></div>
+</div></div>
+<div class="band" style="background:var(--p2)"><div class="wrap">
+<h2>Cặp âm dễ nhầm</h2>
+<p class="mute">Người Việt hay nhầm các cặp này. Nghe từng từ, rồi bấm "Chấm" và đọc đúng từ đó.</p>
+<div class="pairs" id="pairs"></div>
+</div></div>
+</section>
+</main>
+
+<footer class="band purple"><div class="wrap row" style="justify-content:space-between">
+<span><b>VioStudy</b> · học tiếng Anh với màu tím và vàng</span>
+<span class="mute">Chấm điểm nói cần Chrome hoặc Edge và quyền dùng micro.</span>
+</div></footer>
+
+<script>
+{
+/* ---------- DATA ---------- */
+const GR=[
+{id:'tb',c:'Từ loại',t:'To be & subject pronouns',vi:'Động từ to be và đại từ chủ ngữ',lv:'A1',d:'Đại từ chủ ngữ (I, you, he, she, it, we, they) đứng đầu câu làm chủ ngữ. Động từ "to be" ở hiện tại có 3 dạng: am, is, are, nghĩa là "là, thì, ở".',f:['I + am','He / She / It + is','You / We / They + are','Phủ định: S + am/is/are + not','Câu hỏi: Am/Is/Are + S ...?'],ex:['I <b>am</b> a student.','She <b>is</b> from Da Nang.','They <b>are not</b> at home.','<b>Are</b> you hungry?'],tip:'Viết tắt hay gặp: I\'m, he\'s, she\'s, it\'s, we\'re, they\'re, isn\'t, aren\'t. Không có "amn\'t".',q:[['She ___ a nurse.',['am','is','are'],1],['We ___ in the classroom.',['is','am','are'],2],['___ he your brother?',['Is','Are','Am'],0],['I ___ not tired.',['is','am','are'],1]]},
+{id:'op',c:'Từ loại',t:'Object pronouns',vi:'Đại từ tân ngữ',lv:'A1',d:'Đại từ tân ngữ đứng sau động từ hoặc giới từ, chỉ người hay vật chịu tác động.',f:['I → me · you → you · he → him · she → her','it → it · we → us · they → them','V / giới từ + đại từ tân ngữ'],ex:['Can you help <b>me</b>?','I love <b>them</b> very much.','This gift is for <b>her</b>.'],tip:'Sau giới từ (for, with, to, about) luôn dùng đại từ tân ngữ: with me, not with I.',q:[['Please call ___ tomorrow. (I)',['I','me','my'],1],['I saw John and talked to ___.',['he','him','his'],1],['Our teacher gave ___ homework. (we)',['we','our','us'],2],['Where are my keys? I can\'t find ___.',['it','them','they'],1]]},
+{id:'np',c:'Từ loại',t:'Nouns & plurals',vi:'Danh từ và số nhiều',lv:'A1',d:'Hầu hết danh từ thêm -s để thành số nhiều. Một số đuôi đặc biệt thêm -es, đổi -y thành -ies, và có danh từ bất quy tắc.',f:['Thường: book → books','-s, -sh, -ch, -x, -o: box → boxes, potato → potatoes','Phụ âm + y: city → cities','-f/-fe: knife → knives','Bất quy tắc: man → men, child → children, foot → feet'],ex:['I have two <b>brothers</b>.','There are three <b>boxes</b> on the table.','The <b>children</b> are playing.'],tip:'Nguyên âm + y chỉ thêm -s: boy → boys, day → days. Nhớ đọc rõ âm cuối /s/, /z/, /ɪz/.',q:[['one baby, two ___',['babys','babies','babyes'],1],['one watch, two ___',['watchs','watches','watchies'],1],['one woman, two ___',['womans','women','womens'],1],['one key, two ___',['keys','kies','keyes'],0]]},
+{id:'cu',c:'Từ loại',t:'Countable & uncountable nouns',vi:'Danh từ đếm được và không đếm được',lv:'A1',d:'Danh từ đếm được có số ít, số nhiều (an apple, two apples). Danh từ không đếm được không có số nhiều và đi với động từ số ít (water, money, information).',f:['Đếm được: a/an + N số ít · N-s','Không đếm được: N + V số ít','Đếm vật không đếm được: a cup of tea, a piece of advice'],ex:['I need <b>an egg</b> and some <b>milk</b>.','The <b>information is</b> useful.','Can I have <b>a glass of water</b>?'],tip:'Hay nhầm: advice, news, furniture, homework, luggage đều không đếm được. Không nói "a news" hay "informations".',q:[['I need some ___ about the course.',['information','informations','an information'],0],['There ___ a lot of rice in the bowl.',['are','is','be'],1],['Can you give me ___ advice?',['an','a piece of','many'],1],['She bought three ___.',['bread','breads','loaves of bread'],2]]},
+{id:'po',c:'Từ loại',t:'Possessives',vi:'Sở hữu',lv:'A1',d:'Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng một mình; \'s chỉ sở hữu của người.',f:['my, your, his, her, its, our, their + N','mine, yours, his, hers, ours, theirs','Người + \'s: Lan\'s bag · số nhiều -s + \': my parents\' house'],ex:['This is <b>my</b> phone.','That bag is <b>hers</b>.','<b>Minh\'s</b> car is red.'],tip:'Its (sở hữu) khác it\'s (it is). Không dùng "the bag of Lan", nói "Lan\'s bag".',q:[['This is ___ book. (I)',['me','my','mine'],1],['Is this pen yours? No, it isn\'t ___.',['my','me','mine'],2],['The dog wagged ___ tail.',['it\'s','its','his'],1],['That is ___ room.',['Tom\'s','Tom','Toms'],0]]},
+{id:'tt',c:'Từ loại',t:'This, that, these, those',vi:'Từ chỉ định',lv:'A1',d:'Dùng để chỉ người hay vật ở gần hoặc xa người nói.',f:['Gần, số ít: this · Gần, số nhiều: these','Xa, số ít: that · Xa, số nhiều: those'],ex:['<b>This</b> is my sister.','<b>These</b> shoes are new.','Look at <b>those</b> birds!'],tip:'Chú ý phát âm: this /ðɪs/ và these /ðiːz/ khác nhau ở nguyên âm dài.',q:[['___ apples here are fresh.',['This','These','That'],1],['Who is ___ man over there?',['this','these','that'],2],['___ is my new laptop. (trên tay)',['This','Those','These'],0],['Can you see ___ mountains far away?',['this','those','that'],1]]},
+{id:'ar',c:'Mạo từ',t:'A, an & the',vi:'Mạo từ a, an và the',lv:'A1',d:'A/an dùng với danh từ đếm được số ít nhắc tới lần đầu. The dùng khi người nghe đã biết vật nào, hoặc vật là duy nhất.',f:['a + phụ âm: a car, a university','an + nguyên âm: an apple, an hour','the + N đã xác định: the sun, the book I bought'],ex:['I saw <b>a</b> cat. <b>The</b> cat was black.','She is <b>an</b> engineer.','<b>The</b> moon is bright tonight.'],tip:'Dựa vào âm, không dựa vào chữ: an hour (h câm), a university (/juː/).',q:[['He is ___ honest man.',['a','an','the'],1],['I bought a dress. ___ dress is blue.',['A','An','The'],2],['She studies at ___ university.',['a','an','the'],0],['___ sun rises in the east.',['A','The','An'],1]]},
+{id:'sa',c:'Lượng từ',t:'Some, any, much & many',vi:'Lượng từ',lv:'A1',d:'Some dùng trong câu khẳng định và lời mời; any trong câu phủ định và nghi vấn. Many đi với danh từ đếm được, much với danh từ không đếm được.',f:['some + N (khẳng định, lời mời)','any + N (phủ định, câu hỏi)','many + N đếm được số nhiều','much + N không đếm được'],ex:['I have <b>some</b> friends in Hue.','Is there <b>any</b> milk?','How <b>many</b> books do you have?','I don\'t have <b>much</b> time.'],tip:'Lời mời, đề nghị dùng some: Would you like some tea?',q:[['There aren\'t ___ eggs left.',['some','any','much'],1],['How ___ money do you need?',['many','much','any'],1],['Would you like ___ coffee?',['some','any','many'],0],['She doesn\'t have ___ friends here.',['much','many','some'],1]]},
+{id:'aa',c:'Từ loại',t:'Adjectives & adverbs',vi:'Tính từ và trạng từ',lv:'A1',d:'Tính từ bổ nghĩa cho danh từ, đứng trước danh từ hoặc sau to be. Trạng từ cách thức bổ nghĩa cho động từ, thường là tính từ + -ly.',f:['adj + N: a fast car','be + adj: The car is fast','V + adv: He drives carefully','Bất quy tắc: good → well, fast → fast, hard → hard'],ex:['She is a <b>careful</b> driver.','She drives <b>carefully</b>.','He speaks English <b>well</b>.'],tip:'Sau look, feel, taste, sound dùng tính từ: It tastes good (không nói tastes well).',q:[['He runs very ___.',['quick','quickly','quickness'],1],['This soup tastes ___.',['delicious','deliciously','more deliciously'],0],['She sings ___.',['good','well','goodly'],1],['It is an ___ film.',['interesting','interestingly','interest'],0]]},
+{id:'af',c:'Từ loại',t:'Adverbs of frequency',vi:'Trạng từ chỉ tần suất',lv:'A1',d:'Cho biết việc gì xảy ra thường xuyên đến mức nào.',f:['always 100% · usually · often · sometimes · rarely · never 0%','Đứng trước động từ thường: I often walk','Đứng sau to be: She is always late'],ex:['I <b>always</b> brush my teeth at night.','He is <b>never</b> late.','We <b>sometimes</b> eat out.'],tip:'Sometimes có thể đứng đầu câu: Sometimes I cook dinner.',q:[['She ___ drinks coffee. (100%)',['never','always','sometimes'],1],['Chọn câu đúng:',['He is often busy.','He often is busy.','Often he busy is.'],0],['I ___ eat meat. I\'m vegetarian.',['always','often','never'],2],['Chọn câu đúng:',['They go usually to school by bus.','They usually go to school by bus.','They go to school usually by bus.'],1]]},
+{id:'pr',c:'Giới từ',t:'Prepositions of time & place',vi:'Giới từ chỉ thời gian và nơi chốn',lv:'A1',d:'At, in, on là ba giới từ cơ bản dùng cho cả thời gian và nơi chốn.',f:['Thời gian: at 7 o\'clock · on Monday, on 2 May · in June, in 2025, in the morning','Nơi chốn: at the door, at school · on the table, on the wall · in the room, in Hanoi'],ex:['The meeting is <b>at</b> 9 a.m. <b>on</b> Friday.','My keys are <b>on</b> the table.','She lives <b>in</b> Ho Chi Minh City.'],tip:'Ngoại lệ: at night, at the weekend, in the evening.',q:[['My birthday is ___ July.',['at','on','in'],2],['See you ___ Monday!',['in','on','at'],1],['The picture is ___ the wall.',['on','in','at'],0],['I usually go to bed ___ 11 p.m.',['in','on','at'],2]]},
+{id:'ps',c:'Thì',t:'Present simple',vi:'Hiện tại đơn',lv:'A1',d:'Diễn tả thói quen, sự thật hiển nhiên, lịch trình cố định.',f:['S + V(s/es)','S + do/does + not + V','Do/Does + S + V?'],ex:['She <b>works</b> in a bank.','The sun <b>rises</b> in the east.','I <b>don\'t like</b> coffee.'],tip:'Thêm -s/-es với he/she/it. Dấu hiệu: always, usually, often, every day.',q:[['He ___ to school every day.',['go','goes','going'],1],['They ___ like spicy food.',['doesn\'t','don\'t','isn\'t'],1],['___ she speak English?',['Do','Is','Does'],2],['Water ___ at 100°C.',['boil','boils','is boil'],1]]},
+{id:'lv',c:'Dạng thức động từ',t:'Like, love & hate + V-ing',vi:'Động từ chỉ sở thích + V-ing',lv:'A1',d:'Sau các động từ chỉ sở thích như like, love, enjoy, hate, don\'t mind, động từ theo sau thường ở dạng V-ing.',f:['S + like / love / enjoy / hate + V-ing','S + would like + to V (muốn, lịch sự)'],ex:['I <b>love reading</b> comics.','She <b>hates getting up</b> early.','We <b>enjoy playing</b> badminton.','I <b>would like to order</b> now.'],tip:'Enjoy và don\'t mind chỉ đi với V-ing. Would like luôn đi với to V.',q:[['I enjoy ___ to music.',['listen','listening','to listening'],1],['He hates ___ the dishes.',['washing','wash','washes'],0],['I would like ___ a coffee, please.',['having','to have','have'],1],['Do you mind ___ the window?',['open','to open','opening'],2]]},
+{id:'pc',c:'Thì',t:'Present continuous',vi:'Hiện tại tiếp diễn',lv:'A1',d:'Hành động đang xảy ra lúc nói, hoặc kế hoạch gần đã sắp xếp.',f:['S + am/is/are + V-ing','S + am/is/are + not + V-ing','Am/Is/Are + S + V-ing?'],ex:['I <b>am reading</b> a book now.','They <b>are meeting</b> the client tomorrow.','Look! It <b>is raining</b>.'],tip:'Dấu hiệu: now, at the moment, look!, listen!. Không dùng với động từ trạng thái như know, like, want.',q:[['Listen! The baby ___.',['cries','is crying','cried'],1],['We ___ dinner right now.',['are having','have','had'],0],['She ___ TV at the moment.',['isn\'t watching','doesn\'t watch','not watch'],0],['I ___ the answer.',['am knowing','know','knowing'],1]]},
+{id:'wo',c:'Cấu trúc câu',t:'Basic word order',vi:'Trật tự từ cơ bản',lv:'A1',d:'Câu tiếng Anh cơ bản theo thứ tự Chủ ngữ – Động từ – Tân ngữ, sau đó là nơi chốn rồi thời gian. Tính từ đứng trước danh từ, khác tiếng Việt.',f:['S + V + O + nơi chốn + thời gian','adj + N: a red car (không phải "a car red")'],ex:['I <b>play football</b> in the park on Sundays.','She bought <b>a new phone</b> yesterday.'],tip:'Người Việt hay đặt tính từ sau danh từ. Nhớ: "áo đỏ" = red shirt.',q:[['Chọn câu đúng:',['I eat rice every day.','I every day eat rice.','Eat I rice every day.'],0],['Chọn câu đúng:',['She has a dog big.','She has a big dog.','She big has a dog.'],1],['Chọn câu đúng:',['We go tomorrow to Hanoi.','We go to Hanoi tomorrow.','To Hanoi we tomorrow go.'],1],['Chọn câu đúng:',['He speaks very well English.','He speaks English very well.','He very well speaks English.'],1]]},
+{id:'nq',c:'Cấu trúc câu',t:'Negatives & questions',vi:'Câu phủ định và câu hỏi Yes/No',lv:'A1',d:'Với to be và động từ khuyết thiếu, thêm not và đảo lên đầu câu. Với động từ thường, mượn trợ động từ do/does/did.',f:['to be: She is not … / Is she …?','can: I cannot … / Can you …?','V thường: I do not like … / Does he like …?'],ex:['He <b>isn\'t</b> busy.','<b>Can</b> you swim?','<b>Do</b> you <b>live</b> near here?','She <b>doesn\'t eat</b> meat.'],tip:'Sau does/doesn\'t, động từ trở về nguyên mẫu: Does she like (không phải likes).',q:[['___ they from Korea?',['Do','Are','Does'],1],['___ your father work in a bank?',['Do','Is','Does'],2],['She doesn\'t ___ coffee.',['likes','like','liking'],1],['I ___ speak French.',['don\'t','doesn\'t','am not'],0]]},
+{id:'wh',c:'Cấu trúc câu',t:'Wh- questions',vi:'Câu hỏi có từ để hỏi',lv:'A1',d:'Câu hỏi bắt đầu bằng What, Where, When, Who, Why, How… rồi theo cấu trúc câu hỏi Yes/No.',f:['Wh- + am/is/are + S …?','Wh- + do/does + S + V …?','What = gì · Where = ở đâu · When = khi nào · Who = ai · Why = tại sao · How = thế nào'],ex:['<b>Where do</b> you live?','<b>What time is</b> it?','<b>Why are</b> you sad?','<b>How often does</b> she exercise?'],tip:'Hỏi tuổi: How old are you? Hỏi giá: How much is it? Hỏi số lượng đếm được: How many…?',q:[['___ is your birthday? – In May.',['Where','When','Who'],1],['___ do you go to work? – By bus.',['How','What','Why'],0],['Where ___ she live?',['do','is','does'],2],['___ is that woman? – She\'s my aunt.',['What','Who','Which'],1]]},
+{id:'th',c:'Cấu trúc câu',t:'There is / There are',vi:'Cấu trúc có cái gì đó',lv:'A1',d:'Dùng để nói ở đâu đó "có" cái gì. Động từ chia theo danh từ đứng ngay sau.',f:['There is + N số ít / không đếm được','There are + N số nhiều','Phủ định: There isn\'t / There aren\'t any','Câu hỏi: Is there …? / Are there …?'],ex:['<b>There is</b> a bank near my house.','<b>There are</b> four people in my family.','<b>Is there</b> any water in the fridge?'],tip:'Đừng dùng "have" thay cho "there is": "Có một quán cà phê" = There is a café (không phải "Have a café").',q:[['___ a cat under the table.',['There is','There are','It has'],0],['___ many students in the class.',['There is','There are','There be'],1],['___ any milk left?',['Are there','Is there','Has there'],1],['There ___ any chairs in the room.',['isn\'t','aren\'t','not'],1]]},
+{id:'cn',c:'Động từ khuyết thiếu',t:'Can, could & imperatives',vi:'Can, could và câu mệnh lệnh',lv:'A1',d:'Can diễn tả khả năng hoặc xin phép; could là quá khứ của can hoặc lời đề nghị lịch sự. Câu mệnh lệnh dùng động từ nguyên mẫu đầu câu.',f:['S + can / could + V nguyên mẫu','Can / Could + S + V …? (đề nghị)','Mệnh lệnh: V … / Don\'t + V …'],ex:['I <b>can</b> swim, but I <b>can\'t</b> dive.','<b>Could</b> you open the door, please?','She <b>could</b> read when she was four.','<b>Sit</b> down, please. <b>Don\'t</b> run!'],tip:'Sau can/could không thêm to và không thêm -s: She can sing (không phải can sings, can to sing).',q:[['She can ___ the piano.',['plays','play','to play'],1],['___ you help me, please?',['Could','Do','Are'],0],['___ touch that! It\'s hot.',['Not','Don\'t','No'],1],['When I was five, I ___ ride a bike.',['can','could','cans'],1]]},
+{id:'pa',c:'Thì',t:'Past simple',vi:'Quá khứ đơn',lv:'A2',d:'Hành động đã xảy ra và kết thúc trong quá khứ.',f:['S + V2/V-ed','S + did not + V','Did + S + V?'],ex:['I <b>visited</b> Hue last summer.','She <b>didn\'t go</b> to work yesterday.','<b>Did</b> you <b>see</b> the film?'],tip:'Dấu hiệu: yesterday, last week, ago, in 2020. Nhớ bảng động từ bất quy tắc: go→went, see→saw.',q:[['We ___ a great time last night.',['have','had','has'],1],['He didn\'t ___ the email.',['sent','sends','send'],2],['I ___ her two days ago.',['meet','met','meeting'],1],['___ you call me yesterday?',['Do','Did','Were'],1]]},
+{id:'fu',c:'Thì',t:'Future: will & be going to',vi:'Tương lai: will và be going to',lv:'A2',d:'Will cho quyết định tức thời, dự đoán; be going to cho kế hoạch đã định hoặc dự đoán có căn cứ.',f:['S + will + V','S + am/is/are + going to + V'],ex:['I\'m tired. I <b>will go</b> to bed.','We <b>are going to buy</b> a new car next month.','Look at those clouds. It <b>is going to rain</b>.'],tip:'Quyết định ngay lúc nói → will. Đã lên kế hoạch → going to.',q:[['The phone is ringing. I ___ answer it.',['will','am going to','am'],0],['She ___ study abroad next year. She has a visa.',['will','is going to','goes'],1],['I think he ___ pass the exam.',['will','is','does'],0],['We ___ to visit Sa Pa next week. We booked the hotel.',['will','are going','go'],1]]},
+{id:'cp',c:'Tính từ',t:'Comparatives & superlatives',vi:'So sánh hơn và so sánh nhất',lv:'A2',d:'So sánh giữa hai hoặc nhiều người, vật.',f:['Tính từ ngắn: adj-er + than / the adj-est','Tính từ dài: more adj + than / the most adj'],ex:['Hanoi is <b>colder than</b> Ho Chi Minh City.','This is <b>the most interesting</b> book I have read.','My bag is <b>better than</b> yours.'],tip:'Bất quy tắc: good→better→best, bad→worse→worst, far→farther→farthest.',q:[['This test is ___ than the last one.',['easy','easier','easiest'],1],['She is the ___ student in class.',['more clever','most intelligent','intelligenter'],1],['My English is ___ now.',['gooder','better','best'],1],['Mount Fansipan is the ___ mountain in Vietnam.',['higher','highest','most high'],1]]},
+{id:'pp',c:'Thì',t:'Present perfect',vi:'Hiện tại hoàn thành',lv:'B1',d:'Hành động bắt đầu trong quá khứ còn liên quan tới hiện tại, hoặc trải nghiệm.',f:['S + have/has + V3','S + have/has + not + V3','Have/Has + S + V3?'],ex:['I <b>have lived</b> here for five years.','She <b>has never been</b> to Japan.','<b>Have</b> you <b>finished</b> your homework?'],tip:'Dấu hiệu: just, already, yet, ever, never, for, since.',q:[['I have ___ this movie twice.',['saw','seen','see'],1],['She ___ worked here since 2019.',['has','have','is'],0],['Have you finished ___?',['already','yet','ago'],1],['We have known each other ___ ten years.',['since','for','ago'],1]]},
+{id:'c1',c:'Câu điều kiện',t:'First conditional',vi:'Câu điều kiện loại 1',lv:'B1',d:'Điều kiện có thể xảy ra ở hiện tại hoặc tương lai.',f:['If + S + V(hiện tại), S + will + V'],ex:['If it <b>rains</b>, we <b>will stay</b> at home.','If you <b>study</b> hard, you <b>will pass</b>.','I <b>will call</b> you if I <b>have</b> time.'],tip:'Mệnh đề if dùng hiện tại đơn, không dùng will.',q:[['If you ___ late, you will miss the bus.',['are','will be','were'],0],['If she calls, I ___ tell you.',['would','will','am'],1],['We will go out if it ___ sunny.',['is','will be','was'],0],['If he ___ hard, he will get a promotion.',['work','works','will work'],1]]},
+{id:'pv',c:'Câu bị động',t:'Passive voice',vi:'Câu bị động',lv:'B1',d:'Nhấn mạnh hành động hoặc đối tượng chịu tác động, không phải người làm.',f:['S + be + V3 (+ by O)'],ex:['English <b>is spoken</b> all over the world.','The bridge <b>was built</b> in 1990.','The report <b>will be sent</b> tomorrow.'],tip:'Chia "be" theo thì của câu chủ động.',q:[['The letter ___ yesterday.',['was sent','sent','is send'],0],['Rice ___ in many Asian countries.',['grows','is grown','is grow'],1],['The house ___ next year.',['will be painted','will paint','is painting'],0],['This song ___ by millions of people.',['loves','is loved','is love'],1]]}
+];
+const STAGES={A1:'Chặng A1 · Nền tảng',A2:'Chặng A2 · Sơ cấp',B1:'Chặng B1 · Trung cấp'};
+const VOC={
+'Đời sống':[['breakfast','/ˈbrekfəst/','n','bữa sáng','I usually have breakfast at seven.'],['neighbour','/ˈneɪbə/','n','hàng xóm','My neighbour is very friendly.'],['laundry','/ˈlɔːndri/','n','đồ giặt, việc giặt giũ','I do the laundry on Sundays.'],['comfortable','/ˈkʌmftəbl/','adj','thoải mái','This sofa is really comfortable.'],['tidy','/ˈtaɪdi/','v','dọn dẹp gọn gàng','Please tidy your room.'],['grocery','/ˈɡrəʊsəri/','n','hàng tạp hoá','I need to buy some groceries.'],['exhausted','/ɪɡˈzɔːstɪd/','adj','kiệt sức','I was exhausted after work.'],['routine','/ruːˈtiːn/','n','thói quen hằng ngày','Exercise is part of my routine.']],
+'Du lịch':[['luggage','/ˈlʌɡɪdʒ/','n','hành lý','Don\'t forget your luggage.'],['passport','/ˈpɑːspɔːt/','n','hộ chiếu','Show me your passport, please.'],['destination','/ˌdestɪˈneɪʃn/','n','điểm đến','Da Nang is a popular destination.'],['reservation','/ˌrezəˈveɪʃn/','n','sự đặt chỗ','I have a reservation for two nights.'],['sightseeing','/ˈsaɪtsiːɪŋ/','n','tham quan','We went sightseeing in Hoi An.'],['departure','/dɪˈpɑːtʃə/','n','sự khởi hành','The departure time is 9 a.m.'],['souvenir','/ˌsuːvəˈnɪə/','n','quà lưu niệm','I bought a souvenir for my mum.'],['itinerary','/aɪˈtɪnərəri/','n','lịch trình','Here is our travel itinerary.']],
+'Công việc':[['colleague','/ˈkɒliːɡ/','n','đồng nghiệp','My colleague helped me a lot.'],['deadline','/ˈdedlaɪn/','n','hạn chót','The deadline is next Friday.'],['schedule','/ˈʃedjuːl/','n','lịch làm việc','My schedule is full today.'],['salary','/ˈsæləri/','n','tiền lương','She got a higher salary.'],['interview','/ˈɪntəvjuː/','n','buổi phỏng vấn','I have a job interview tomorrow.'],['promote','/prəˈməʊt/','v','thăng chức','He was promoted last year.'],['responsible','/rɪˈspɒnsəbl/','adj','có trách nhiệm','She is responsible for sales.'],['meeting','/ˈmiːtɪŋ/','n','cuộc họp','The meeting starts at ten.']],
+'Ẩm thực':[['delicious','/dɪˈlɪʃəs/','adj','ngon','This pho is delicious.'],['recipe','/ˈresəpi/','n','công thức nấu ăn','Can you share the recipe?'],['vegetable','/ˈvedʒtəbl/','n','rau củ','Eat more vegetables.'],['spicy','/ˈspaɪsi/','adj','cay','I love spicy food.'],['dessert','/dɪˈzɜːt/','n','món tráng miệng','What would you like for dessert?'],['ingredient','/ɪnˈɡriːdiənt/','n','nguyên liệu','Rice is the main ingredient.'],['bitter','/ˈbɪtə/','adj','đắng','Black coffee is bitter.'],['menu','/ˈmenjuː/','n','thực đơn','Could I see the menu, please?']]
+};
+const LIS=[
+'I usually get up at six thirty.',
+'Could you tell me the way to the station?',
+'She has been learning English for three years.',
+'We are going to visit our grandparents this weekend.',
+'The weather is much warmer than yesterday.',
+'If you need help, please let me know.',
+'My brother works as a doctor in a big hospital.',
+'How much does this jacket cost?',
+'They didn\'t finish the project on time.',
+'I would like a cup of tea with milk, please.'
+];
+const SPK=[
+['Nice to meet you. My name is Linh.','A1'],
+['I usually go to work by motorbike.','A1'],
+['Could you speak a little more slowly, please?','A2'],
+['I have been studying English for two years.','B1'],
+['The weather in Hanoi is cold in winter.','A2'],
+['Three thin thieves thought about the theatre.','B1'],
+['She sells seashells by the seashore.','B1'],
+['If I have free time, I will travel to Japan.','B1'],
+['What do you think about this idea?','A2'],
+['Learning a new language takes time and patience.','B2']
+];
+const QUE=[
+['What do you usually do at the weekend?','At the weekend, I usually meet my friends and go to a coffee shop. Sometimes I stay at home and watch films.',['weekend','usually','friends','sometimes']],
+['Describe your hometown.','My hometown is a small city in the north. It is quiet and the people are very friendly. The food there is delicious.',['hometown','city','people','food']],
+['Why do you want to learn English?','I want to learn English because it helps me find a better job and talk with people from other countries.',['because','job','countries','learn']],
+['What is your favourite food and why?','My favourite food is pho because it is tasty and healthy. I often eat it for breakfast.',['favourite','because','eat','breakfast']],
+['Tell me about your daily routine.','I get up at six, have breakfast and go to work at seven thirty. In the evening, I study English for an hour.',['get up','work','evening','study']]
+];
+const IPA={
+'Nguyên âm đơn':[
+['iː',[['see','/siː/'],['sheep','/ʃiːp/'],['green','/ɡriːn/']],'Âm "i" dài. Kéo căng môi sang hai bên như đang cười, lưỡi đưa cao lên, giữ âm lâu hơn /ɪ/.'],
+['ɪ',[['ship','/ʃɪp/'],['sit','/sɪt/'],['big','/bɪɡ/']],'Âm "i" ngắn, gần giữa "i" và "ê". Môi thả lỏng, phát âm nhanh và dứt khoát.'],
+['ʊ',[['book','/bʊk/'],['put','/pʊt/'],['good','/ɡʊd/']],'Âm "u" ngắn. Môi hơi tròn, không chu nhiều, phát âm nhanh.'],
+['uː',[['food','/fuːd/'],['blue','/bluː/'],['school','/skuːl/']],'Âm "u" dài. Chu tròn môi về phía trước, giữ âm lâu.'],
+['e',[['bed','/bed/'],['red','/red/'],['pen','/pen/']],'Gần giống "e" trong tiếng Việt nhưng miệng mở hẹp hơn một chút.'],
+['ə',[['about','/əˈbaʊt/'],['teacher','/ˈtiːtʃə/'],['banana','/bəˈnɑːnə/']],'Âm "ơ" rất nhẹ, không nhấn. Là âm phổ biến nhất tiếng Anh, thường xuất hiện ở âm tiết không nhấn.'],
+['ɜː',[['bird','/bɜːd/'],['work','/wɜːk/'],['learn','/lɜːn/']],'Âm "ơ" dài. Môi thả lỏng, lưỡi ở giữa miệng, kéo dài âm.'],
+['ɔː',[['door','/dɔː/'],['saw','/sɔː/'],['walk','/wɔːk/']],'Âm "o" dài. Môi tròn, miệng mở vừa, giữ âm lâu.'],
+['æ',[['cat','/kæt/'],['apple','/ˈæpl/'],['bad','/bæd/']],'Âm lai giữa "a" và "e". Mở miệng rộng, hạ hàm dưới, lưỡi nằm thấp. Đừng đọc thành "e".'],
+['ʌ',[['cup','/kʌp/'],['sun','/sʌn/'],['love','/lʌv/']],'Gần "ă" trong tiếng Việt. Miệng mở vừa, phát âm ngắn.'],
+['ɑː',[['car','/kɑː/'],['father','/ˈfɑːðə/'],['start','/stɑːt/']],'Âm "a" dài. Mở miệng rộng, lưỡi hạ thấp về phía sau.'],
+['ɒ',[['hot','/hɒt/'],['dog','/dɒɡ/'],['stop','/stɒp/']],'Âm "o" ngắn. Môi hơi tròn, miệng mở rộng, phát âm nhanh.']],
+'Nguyên âm đôi':[
+['eɪ',[['day','/deɪ/'],['rain','/reɪn/'],['make','/meɪk/']],'Trượt từ "e" sang "i": đọc như "ây".'],
+['aɪ',[['my','/maɪ/'],['time','/taɪm/'],['nice','/naɪs/']],'Trượt từ "a" sang "i": đọc như "ai".'],
+['ɔɪ',[['boy','/bɔɪ/'],['coin','/kɔɪn/'],['enjoy','/ɪnˈdʒɔɪ/']],'Trượt từ "o" sang "i": đọc như "oi".'],
+['aʊ',[['now','/naʊ/'],['house','/haʊs/'],['cow','/kaʊ/']],'Trượt từ "a" sang "u": đọc như "ao".'],
+['əʊ',[['go','/ɡəʊ/'],['home','/həʊm/'],['phone','/fəʊn/']],'Trượt từ "ơ" sang "u": đọc như "âu", môi tròn dần.'],
+['ɪə',[['ear','/ɪə/'],['here','/hɪə/'],['near','/nɪə/']],'Trượt từ "i" sang "ơ": đọc như "ia".'],
+['eə',[['hair','/heə/'],['care','/keə/'],['there','/ðeə/']],'Trượt từ "e" sang "ơ": đọc như "e-ơ".'],
+['ʊə',[['tour','/tʊə/'],['pure','/pjʊə/'],['cure','/kjʊə/']],'Trượt từ "u" sang "ơ": đọc như "ua".']],
+'Phụ âm':[
+['p',[['pen','/pen/'],['cup','/kʌp/'],['happy','/ˈhæpi/']],'Mím hai môi rồi bật hơi mạnh. Đặt tờ giấy trước miệng, giấy phải rung. Cuối từ vẫn phải bật nhẹ.'],
+['b',[['bag','/bæɡ/'],['job','/dʒɒb/'],['rabbit','/ˈræbɪt/']],'Giống /p/ nhưng rung dây thanh, không bật hơi mạnh.'],
+['t',[['tea','/tiː/'],['cat','/kæt/'],['water','/ˈwɔːtə/']],'Đầu lưỡi chạm lợi trên, bật hơi mạnh. Khác chữ "t" tiếng Việt (bật hơi hơn).'],
+['d',[['dog','/dɒɡ/'],['bed','/bed/'],['ladder','/ˈlædə/']],'Giống /t/ nhưng rung dây thanh. Không đọc thành "đ" tiếng Việt.'],
+['k',[['key','/kiː/'],['book','/bʊk/'],['school','/skuːl/']],'Cuống lưỡi chạm ngạc mềm, bật hơi. Cuối từ phải nghe rõ.'],
+['ɡ',[['go','/ɡəʊ/'],['bag','/bæɡ/'],['again','/əˈɡen/']],'Giống /k/ nhưng rung dây thanh.'],
+['f',[['fish','/fɪʃ/'],['life','/laɪf/'],['phone','/fəʊn/']],'Răng trên chạm nhẹ môi dưới, thổi hơi ra.'],
+['v',[['van','/væn/'],['love','/lʌv/'],['very','/ˈveri/']],'Giống /f/ nhưng rung dây thanh. Môi dưới phải rung nhẹ.'],
+['θ',[['think','/θɪŋk/'],['three','/θriː/'],['bath','/bɑːθ/']],'Đặt đầu lưỡi giữa hai hàm răng, thổi hơi ra, không rung. Không đọc thành "th" hay "s" tiếng Việt.'],
+['ð',[['this','/ðɪs/'],['mother','/ˈmʌðə/'],['they','/ðeɪ/']],'Giống /θ/ nhưng rung dây thanh. Không đọc thành "d" hay "đ".'],
+['s',[['sun','/sʌn/'],['bus','/bʌs/'],['city','/ˈsɪti/']],'Đầu lưỡi gần lợi trên, thổi hơi tạo tiếng xì. Âm cuối /s/ rất quan trọng (số nhiều, ngôi thứ ba).'],
+['z',[['zoo','/zuː/'],['rose','/rəʊz/'],['music','/ˈmjuːzɪk/']],'Giống /s/ nhưng rung dây thanh, như tiếng ong "zzz".'],
+['ʃ',[['she','/ʃiː/'],['fish','/fɪʃ/'],['nation','/ˈneɪʃn/']],'Môi hơi chu ra, thổi hơi như "suỵt".'],
+['ʒ',[['vision','/ˈvɪʒn/'],['measure','/ˈmeʒə/'],['beige','/beɪʒ/']],'Giống /ʃ/ nhưng rung dây thanh.'],
+['h',[['hat','/hæt/'],['home','/həʊm/'],['behind','/bɪˈhaɪnd/']],'Thở hơi nhẹ ra từ cổ họng, nhẹ hơn "h" tiếng Việt.'],
+['tʃ',[['chair','/tʃeə/'],['watch','/wɒtʃ/'],['teacher','/ˈtiːtʃə/']],'Bắt đầu như /t/ rồi chuyển nhanh sang /ʃ/, môi chu ra.'],
+['dʒ',[['jam','/dʒæm/'],['bridge','/brɪdʒ/'],['orange','/ˈɒrɪndʒ/']],'Giống /tʃ/ nhưng rung dây thanh.'],
+['m',[['man','/mæn/'],['home','/həʊm/'],['summer','/ˈsʌmə/']],'Mím môi, hơi đi qua mũi.'],
+['n',[['no','/nəʊ/'],['sun','/sʌn/'],['dinner','/ˈdɪnə/']],'Đầu lưỡi chạm lợi trên, hơi đi qua mũi.'],
+['ŋ',[['sing','/sɪŋ/'],['long','/lɒŋ/'],['thinking','/ˈθɪŋkɪŋ/']],'Như "ng" tiếng Việt. Cuống lưỡi chạm ngạc mềm, không bật "g" ở cuối.'],
+['l',[['leg','/leɡ/'],['ball','/bɔːl/'],['yellow','/ˈjeləʊ/']],'Đầu lưỡi chạm lợi trên. Âm /l/ cuối từ phải giữ lưỡi, đừng bỏ.'],
+['r',[['red','/red/'],['sorry','/ˈsɒri/'],['around','/əˈraʊnd/']],'Cong lưỡi về phía sau, không chạm vòm miệng, môi hơi tròn. Không rung lưỡi như "r" tiếng Việt.'],
+['j',[['yes','/jes/'],['you','/juː/'],['year','/jɪə/']],'Như "d" giọng miền Nam trong "da": lưỡi nâng gần ngạc cứng.'],
+['w',[['we','/wiː/'],['window','/ˈwɪndəʊ/'],['quick','/kwɪk/']],'Chu tròn môi như "u" rồi mở nhanh ra.']]
+};
+const PAIRS=[['ship','sheep','/ɪ/ – /iː/'],['bad','bed','/æ/ – /e/'],['think','sink','/θ/ – /s/'],['three','tree','/θ/ – /t/'],['very','berry','/v/ – /b/'],['light','right','/l/ – /r/'],['cap','cup','/æ/ – /ʌ/'],['full','fool','/ʊ/ – /uː/'],['van','fan','/v/ – /f/'],['they','day','/ð/ – /d/'],['sheet','seat','/ʃ/ – /s/'],['rice','rise','/s/ – /z/']];
+
+/* ---------- STATE ---------- */
+const KEY='viostudy1';
+let S={known:{},grammar:{},speak:[],ipa:{},review:[],days:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const mark=()=>{const t=today();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-60);save()}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const allWords=()=>Object.entries(VOC).flatMap(([t,ws])=>ws.map(w=>({t,w:w[0],ipa:w[1],pos:w[2],vi:w[3],ex:w[4]})));
+
+/* ---------- TTS ---------- */
+let voice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang)&&/Google|Natural|Libby|Sonia/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const say=(text,rate)=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=rate||+($('lrate').value)||0.9;speechSynthesis.speak(u)}catch(e){}};
+window.vsay=(t,r)=>say(t,r);
+
+/* ---------- SPEECH RECOGNITION + SCORING ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const toks=s=>norm(s).split(' ').filter(Boolean);
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+/* align target words with heard words (LCS with fuzzy match) */
+const align=(target,heard)=>{const T=toks(target),H=toks(heard),m=T.length,n=H.length;
+const eq=(a,b)=>a===b||sim(a,b)>=.8;
+const L=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=eq(T[i],H[j])?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
+const ok=new Array(m).fill(false);let i=0,j=0;
+while(i<m&&j<n){if(eq(T[i],H[j])){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+return {T,ok,hits:ok.filter(Boolean).length,n}};
+const listen=()=>new Promise((res,rej)=>{
+if(!SR){rej('unsupported');return}
+const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+const t0=performance.now();let got=null,tStart=null;
+r.onspeechstart=()=>{tStart=performance.now()};
+r.onresult=e=>{const res0=e.results[0];got=[];for(let k=0;k<res0.length;k++)got.push({t:res0[k].transcript,c:res0[k].confidence||0})};
+r.onerror=e=>rej(e.error);
+r.onend=()=>{const dur=(performance.now()-(tStart||t0))/1000;got?res({alts:got,dur}):rej('no-speech')};
+try{r.start()}catch(e){rej('not-allowed')}
+current=r});
+let current=null;
+const errMsg=e=>e==='unsupported'?'Trình duyệt này không hỗ trợ nhận dạng giọng nói. Hãy mở trang bằng Chrome hoặc Edge trên máy tính hay Android.':
+(e==='not-allowed'||e==='service-not-allowed')?'Chưa dùng được micro ở đây. Nếu bạn đang xem trong ứng dụng Claude, hãy mở link trang bằng Chrome hoặc Edge rồi cho phép micro.':
+e==='audio-capture'?'Không tìm thấy micro. Hãy kiểm tra micro đã cắm và được bật.':
+e==='no-speech'?'Không nghe thấy gì. Hãy nói to và gần micro hơn rồi thử lại.':
+e==='network'?'Lỗi mạng khi nhận dạng giọng nói. Hãy kiểm tra kết nối Internet.':'Có lỗi khi nhận dạng giọng nói ('+esc(e)+'). Hãy thử lại.';
+const scoreSentence=(target,out)=>{
+let best=null;
+for(const a of out.alts){const al=align(target,a.t);if(!best||al.hits>best.al.hits)best={al,a}}
+const {al,a}=best;
+const acc=Math.round(al.hits/Math.max(al.T.length,1)*100);
+const wpm=al.n/Math.max(out.dur,0.5)*60;
+const flu=Math.round(wpm<40?wpm/40*60:wpm<90?60+(wpm-40)/50*40:wpm<=170?100:Math.max(60,100-(wpm-170)/2));
+const cla=Math.round((a.c||0.75)*100);
+const total=Math.round(acc*.6+flu*.25+cla*.15);
+return {total,acc,flu,cla,heard:a.t,al}};
+const scoreWord=(word,out)=>{
+let best=0,heard=out.alts[0]?.t||'';
+for(const a of out.alts){for(const h of toks(a.t)){const s=h===word.toLowerCase()?70+30*(a.c||0.8):sim(h,word.toLowerCase())*65;if(s>best){best=s;heard=a.t}}}
+return {total:Math.round(best),heard}};
+const ring=v=>`<div class="ring" style="--v:${v}"><b>${v}</b></div>`;
+const meter=(l,v)=>`<div class="meter"><span>${l}</span><div class="bar" style="margin:0"><span style="width:${v}%"></span></div><b>${v}</b></div>`;
+const verdict=v=>v>=90?'Xuất sắc! Phát âm rất rõ.':v>=75?'Tốt lắm, chỉ cần chỉnh vài từ.':v>=55?'Khá. Nghe lại câu mẫu và đọc chậm, rõ từng từ.':'Cần luyện thêm. Hãy nghe mẫu vài lần rồi đọc chậm.';
+const micSvg='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const record=async(btn,onDone,onErr)=>{
+if(btn.classList.contains('rec')){try{current&&current.stop()}catch(e){}return}
+try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+btn.classList.add('rec');btn.setAttribute('aria-label','Đang nghe, bấm để dừng');
+try{const out=await listen();onDone(out)}catch(e){onErr(e)}
+finally{btn.classList.remove('rec');btn.setAttribute('aria-label','Bấm để nói')}};
+
+/* ---------- ROUTER ---------- */
+const views=['home','grammar','vocab','review','listening','speaking','ipa'];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+views.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+document.querySelectorAll('.tab').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+if(v==='home')renderHome();
+window.scrollTo(0,0)};
+addEventListener('hashchange',route);
+
+/* ---------- HOME ---------- */
+const ICONS={grammar:'<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h5"/>',vocab:'<rect x="3" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',review:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>',listening:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/>',speaking:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',ipa:'<path d="M4 18c3-8 5-12 8-12s5 4 8 12"/><path d="M7 13h10"/>'};
+const renderHome=()=>{
+const words=allWords(),known=words.filter(w=>S.known[w.w]).length;
+const gDone=GR.filter(g=>((S.stars||{})[g.id]||0)>=1).length;
+const avgSpk=S.speak.length?Math.round(S.speak.slice(-10).reduce((a,b)=>a+b,0)/Math.min(S.speak.length,10)):0;
+const ipaAll=Object.values(IPA).flat().length,ipaOk=Object.values(S.ipa).filter(v=>v>=80).length;
+$('stats').innerHTML=[[S.days.length,'ngày đã học'],[known+'/'+words.length,'từ đã thuộc'],[avgSpk||'–','điểm nói trung bình'],[ipaOk+'/'+ipaAll,'âm IPA đạt']].map(([b,l])=>`<div><b>${b}</b><span class="mute">${l}</span></div>`).join('');
+const cards=[['grammar','Ngữ pháp',GR.length+' chặng theo lộ trình A1 → B1, có sao và khoá',gDone/GR.length],['vocab','Từ vựng',words.length+' từ theo 4 chủ đề, thẻ lật có phát âm',known/words.length],['review','Ôn tập','Bài trộn 10 câu, ưu tiên từ chưa thuộc',Math.min(S.review.length/5,1)],['listening','Luyện nghe','Chép chính tả và nghe chọn từ',null],['speaking','Luyện nói','Đọc theo câu, trả lời câu hỏi, có chấm điểm',avgSpk/100],['ipa','Phát âm IPA','44 âm, ví dụ, cặp âm dễ nhầm và chấm điểm',ipaOk/ipaAll]];
+$('homecards').innerHTML=cards.map(([id,t,d,p])=>`<a class="card" href="#${id}"><div class="ico"><svg viewBox="0 0 24 24">${ICONS[id]}</svg></div><h3>${t}</h3><p class="mute">${d}</p>${p===null?'':`<div class="bar"><span style="width:${Math.round(p*100)}%"></span></div>`}</a>`).join('')};
+
+/* ---------- GRAMMAR ROADMAP ---------- */
+if(!S.stars)S.stars={};
+for(const k in S.grammar)if(S.stars[k]==null)S.stars[k]=S.grammar[k];
+let gFree=!!S.gfree,gCur=0,gAns={};
+const starOf=c=>c>=4?3:c===3?2:c===2?1:0;
+const unlocked=i=>gFree||i===0||(S.stars[GR[i-1].id]||0)>=1;
+const starStr=n=>`<span class="stars" aria-label="${n} sao">`+[0,1,2].map(i=>`<span class="${i<n?'on':''}">★</span>`).join('')+'</span>';
+const renderGrammar=()=>{
+$('gfree').checked=gFree;
+const done=GR.filter(g=>(S.stars[g.id]||0)>=1).length,stars=GR.reduce((a,g)=>a+(S.stars[g.id]||0),0);
+$('gprog').innerHTML=`<div class="row" style="justify-content:space-between"><b>${done}/${GR.length} chặng hoàn thành</b><span class="mute">${stars}/${GR.length*3} sao</span></div><div class="bar"><span style="width:${done/GR.length*100}%"></span></div>`;
+let lv='',nextShown=false;
+$('groad').innerHTML=GR.map((g,i)=>{const st=S.stars[g.id]||0,op=unlocked(i);let cls=st?'done':op?'':'lock';
+if(op&&!st&&!nextShown){cls+=' next';nextShown=true}
+const head=g.lv!==lv?(lv=g.lv,`<li class="stage">${STAGES[g.lv]}</li>`):'';
+const num=String(i+1).padStart(2,'0');
+return head+`<li class="node ${cls}"><div class="num">${num}</div>${op?
+`<button class="lcard" data-g="${i}"><span><small>${g.c}</small><b>${g.t}</b><small>${g.vi}</small></span><span class="lside">${starStr(st)}<span class="go">Xem thông tin bài học →</span></span></button>`:
+`<div class="lcard"><span><small>${g.c}</small><b>${g.t}</b><small>Hoàn thành chặng trước để mở</small></span><span class="pill">Khoá</span></div>`}</li>`}).join('')};
+const closeLesson=()=>{$('glesson').classList.add('hide');$('gpath').classList.remove('hide');renderGrammar()};
+const openLesson=i=>{gCur=i;gAns={};const g=GR[i];
+$('gpath').classList.add('hide');$('glesson').classList.remove('hide');
+$('glesson').innerHTML=`<button class="o s" data-act="back">← Về lộ trình</button>
+<div class="card" style="margin-top:14px">
+<div class="row"><span class="pill">Chặng ${i+1} · ${g.lv}</span><span class="mute">${g.c}</span><span id="gstars">${starStr(S.stars[g.id]||0)}</span></div>
+<h2 style="margin-top:10px">${g.t}</h2><p style="font-weight:700;color:var(--p)">${g.vi}</p><p>${g.d}</p>
+<h3>Công thức</h3>${g.f.map(f=>`<div class="formula">${f}</div>`).join('')}
+<h3>Ví dụ</h3><ul class="ex">${g.ex.map(e=>`<li>${e} <button class="o s" data-say="${esc(e.replace(/<[^>]+>/g,''))}" aria-label="Nghe câu">Nghe</button></li>`).join('')}</ul>
+<div class="note"><b>Mẹo:</b> ${g.tip}</div>
+<h3>Bài kiểm tra · ${g.q.length} câu</h3>
+<p class="mute">Đúng 2 câu được 1 sao, 3 câu 2 sao, 4 câu 3 sao. Cần ít nhất 1 sao để mở chặng tiếp theo.</p>
+${g.q.map((q,k)=>`<div class="q"><p><b>${k+1}.</b> ${esc(q[0])}</p><div class="opts" data-q="${k}">${q[1].map((o,j)=>`<button data-k="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+<div id="gres"></div></div>`;window.scrollTo(0,0)};
+$('groad').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)openLesson(+b.dataset.g)});
+$('gfree').addEventListener('change',()=>{gFree=$('gfree').checked;S.gfree=gFree;save();renderGrammar()});
+$('glesson').addEventListener('click',e=>{
+const a=e.target.closest('[data-act]');
+if(a){const act=a.dataset.act;if(act==='back')closeLesson();else if(act==='retry')openLesson(gCur);else if(act==='next')openLesson(gCur+1);return}
+const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,0.9);return}
+const b=e.target.closest('.opts button');if(!b)return;
+const box=b.parentElement,qi=+box.dataset.q,g=GR[gCur];
+if(box.dataset.done)return;box.dataset.done=1;
+const right=g.q[qi][2],k=+b.dataset.k;
+box.children[right].classList.add('ok');if(k!==right)b.classList.add('no');
+gAns[qi]=k===right;
+if(Object.keys(gAns).length===g.q.length){
+const c=Object.values(gAns).filter(Boolean).length,st=starOf(c);
+S.stars[g.id]=Math.max(S.stars[g.id]||0,st);mark();save();
+$('gstars').innerHTML=starStr(S.stars[g.id]);
+const canNext=S.stars[g.id]>=1&&gCur<GR.length-1;
+$('gres').innerHTML=`<div class="note" style="margin-top:18px"><div class="row" style="justify-content:space-between"><b style="font:700 20px Lexend,sans-serif">Đúng ${c}/${g.q.length} câu</b><span style="font-size:26px">${starStr(st)}</span></div>
+<p style="margin:8px 0 12px">${st===3?'Hoàn hảo! Bạn đã nắm chắc bài này.':st>=1?'Bạn đã qua chặng. Làm lại để lấy đủ 3 sao nhé.':'Chưa đủ 1 sao. Đọc lại công thức, ví dụ rồi làm lại.'}</p>
+<div class="row"><button class="o" data-act="retry">Làm lại</button>${canNext?'<button class="y" data-act="next">Chặng tiếp theo →</button>':''}<button class="o" data-act="back">Về lộ trình</button></div></div>`}});
+
+/* ---------- VOCAB ---------- */
+let vTopic=Object.keys(VOC)[0],vIdx=0;
+const renderVocab=()=>{
+$('vtopics').innerHTML=Object.keys(VOC).map(t=>`<button class="chip ${t===vTopic?'on':''}" data-t="${t}">${t}</button>`).join('');
+const ws=VOC[vTopic],w=ws[vIdx];
+$('fc').classList.remove('flip');
+$('fcf').innerHTML=`<b>${w[0]}</b><span class="ipa" style="font-size:22px">${w[1]}</span><span style="opacity:.75;margin-top:10px">(${w[2]}) · bấm để lật</span>`;
+$('fcb').innerHTML=`<b style="font:800 30px Lexend,sans-serif">${w[3]}</b><p style="margin-top:12px;font-size:18px">“${w[4]}”</p>${S.known[w[0]]?'<span class="pill" style="background:#7a5cc9;color:#fff">Đã thuộc</span>':''}`;
+$('vpos').textContent=`Thẻ ${vIdx+1}/${ws.length} · đã thuộc ${ws.filter(x=>S.known[x[0]]).length}/${ws.length}`;
+$('vtable').innerHTML='<thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Trạng thái</th></tr></thead><tbody>'+ws.map(x=>`<tr><td><b>${x[0]}</b> <span class="mute">(${x[2]})</span></td><td class="ipa">${x[1]}</td><td>${x[3]}</td><td>${S.known[x[0]]?'<span class="pill">Đã thuộc</span>':'<span class="mute">Chưa</span>'}</td></tr>`).join('')+'</tbody>'};
+$('vtopics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){vTopic=b.dataset.t;vIdx=0;renderVocab()}});
+const flip=()=>$('fc').classList.toggle('flip');
+$('fc').addEventListener('click',flip);
+$('fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+const vmove=d=>{const n=VOC[vTopic].length;vIdx=(vIdx+d+n)%n;renderVocab()};
+$('vprev').onclick=()=>vmove(-1);$('vnext').onclick=()=>vmove(1);
+$('vsay').onclick=()=>say(VOC[vTopic][vIdx][0],0.85);
+$('vyes').onclick=()=>{S.known[VOC[vTopic][vIdx][0]]=1;mark();save();vmove(1)};
+$('vno').onclick=()=>{delete S.known[VOC[vTopic][vIdx][0]];mark();save();vmove(1)};
+addEventListener('keydown',e=>{if(location.hash!=='#vocab'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')vmove(1);if(e.key==='ArrowLeft')vmove(-1)});
+
+/* ---------- REVIEW ---------- */
+let R=null;
+const buildReview=()=>{
+const words=allWords();
+const weak=shuffle(words.filter(w=>!S.known[w.w])),strong=shuffle(words.filter(w=>S.known[w.w]));
+const pickW=weak.concat(strong).slice(0,6);
+const qs=pickW.map((w,i)=>{
+if(i%2===0){const wrong=shuffle(words.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.vi);const o=shuffle([w.vi,...wrong]);return {type:'Từ vựng',q:`“${w.w}” ${w.ipa} nghĩa là gì?`,o,a:o.indexOf(w.vi),word:w.w}}
+const wrong=shuffle(words.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.w);const o=shuffle([w.w,...wrong]);return {type:'Từ vựng',q:`Từ nào có nghĩa “${w.vi}”?`,o,a:o.indexOf(w.w),word:w.w}});
+const gq=shuffle(GR.flatMap(g=>g.q.map(q=>({type:'Ngữ pháp · '+g.t,q:q[0],o:q[1],a:q[2]})))).slice(0,4);
+R={qs:shuffle(qs.concat(gq)),i:0,right:0,picked:null};renderReviewQ()};
+const renderReviewQ=()=>{
+if(!R){$('rbody').innerHTML='<h3>Sẵn sàng ôn tập?</h3><p class="mute">Mỗi bài 10 câu: 6 câu từ vựng và 4 câu ngữ pháp. Bấm "Bắt đầu bài mới" để làm.</p>';return}
+if(R.i>=R.qs.length){const sc=R.right;S.review.push({d:today(),s:sc});S.review=S.review.slice(-20);mark();save();
+$('rbody').innerHTML=`<div class="score">${ring(sc*10)}<div><h3>Bạn đúng ${sc}/10 câu</h3><p class="mute">${sc>=9?'Rất tốt, hãy học thêm chủ đề mới.':sc>=6?'Khá ổn. Ôn lại các từ chưa thuộc trong mục Từ vựng.':'Hãy ôn lại Từ vựng và Ngữ pháp rồi làm lại nhé.'}</p></div></div>`;R=null;renderHist();return}
+const q=R.qs[R.i];
+$('rbody').innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${esc(q.type)}</span><span class="mute">Câu ${R.i+1}/10 · đúng ${R.right}</span></div>
+<div class="bar"><span style="width:${R.i*10}%"></span></div>
+<p class="target">${esc(q.q)}</p>
+<div class="opts" id="ropts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div>
+<div class="row" style="margin-top:16px"><button class="y hide" id="rnext">Câu tiếp theo</button>${q.word?`<button class="o s" data-say="${esc(q.word)}">Nghe từ</button>`:''}</div>`};
+const renderHist=()=>{$('rhist').innerHTML=S.review.length?S.review.slice(-6).reverse().map(r=>`<div class="meter" style="grid-template-columns:90px minmax(0,1fr) 40px"><span>${esc(r.d)}</span><div class="bar" style="margin:0"><span style="width:${r.s*10}%"></span></div><b>${r.s}/10</b></div>`).join(''):'Chưa có bài nào.'};
+$('rstart').onclick=buildReview;
+$('rbody').addEventListener('click',e=>{
+const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,0.85);return}
+if(e.target.id==='rnext'){R.i++;renderReviewQ();return}
+const b=e.target.closest('#ropts button');if(!b||R.picked!==null&&R.picked===R.i)return;R.picked=R.i;
+const q=R.qs[R.i],k=+b.dataset.k;$('ropts').children[q.a].classList.add('ok');
+if(k===q.a)R.right++;else{b.classList.add('no');if(q.word){delete S.known[q.word];save()}}
+$('rnext').classList.remove('hide');$('rnext').focus()});
+
+/* ---------- LISTENING ---------- */
+let lMode=1,lIdx=0,lPick=null;
+const renderListen=()=>{
+$('lm1').classList.toggle('on',lMode===1);$('lm2').classList.toggle('on',lMode===2);
+if(lMode===1){
+$('lbody').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Câu ${lIdx+1}/${LIS.length}</h3><span class="mute">Nghe bao nhiêu lần cũng được</span></div>
+<div class="row" style="margin:12px 0"><button class="y" id="lplay">Phát câu</button><button class="o" id="lslow">Phát chậm</button></div>
+<label for="lin">Gõ lại câu bạn nghe được</label>
+<input id="lin" autocomplete="off" spellcheck="false" placeholder="Gõ câu tiếng Anh ở đây">
+<div class="row" style="margin-top:12px"><button id="lcheck">Kiểm tra</button><button class="o" id="lshow">Xem đáp án</button><button class="o" id="lnext">Câu tiếp</button></div>
+<div id="lres"></div>`;
+$('lplay').onclick=()=>say(LIS[lIdx]);$('lslow').onclick=()=>say(LIS[lIdx],0.6);
+$('lnext').onclick=()=>{lIdx=(lIdx+1)%LIS.length;renderListen()};
+$('lshow').onclick=()=>{$('lres').innerHTML=`<p class="target">${esc(LIS[lIdx])}</p>`};
+const check=()=>{const al=align(LIS[lIdx],$('lin').value);const pct=Math.round(al.hits/al.T.length*100);mark();
+$('lres').innerHTML=`<div class="score">${ring(pct)}<div class="dict">${al.T.map((w,i)=>al.ok[i]?`<span>${esc(w)}</span>`:`<span class="no">${esc(w)}</span>`).join(' ')}<p class="mute" style="font:15px 'Noto Sans',sans-serif">Từ gạch đỏ là từ bạn bỏ sót hoặc viết sai.</p></div></div>`};
+$('lcheck').onclick=check;$('lin').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+}else{
+const words=allWords(),w=words[Math.floor(Math.random()*words.length)];
+const o=shuffle([w,...shuffle(words.filter(x=>x.w!==w.w)).slice(0,3)]);lPick=w;
+$('lbody').innerHTML=`<h3>Nghe và chọn từ đúng</h3>
+<div class="row" style="margin:12px 0"><button class="y" id="lplay">Phát từ</button><button class="o" id="lslow">Phát chậm</button></div>
+<div class="opts" id="lopts">${o.map(x=>`<button data-w="${esc(x.w)}">${esc(x.w)}</button>`).join('')}</div>
+<div id="lres" style="margin-top:12px"></div><button class="o" id="lnext" style="margin-top:8px">Từ khác</button>`;
+$('lplay').onclick=()=>say(w.w);$('lslow').onclick=()=>say(w.w,0.6);$('lnext').onclick=renderListen;
+$('lopts').onclick=e=>{const b=e.target.closest('button');if(!b||$('lopts').dataset.done)return;$('lopts').dataset.done=1;mark();
+[...$('lopts').children].forEach(x=>{if(x.dataset.w===w.w)x.classList.add('ok')});if(b.dataset.w!==w.w)b.classList.add('no');
+$('lres').innerHTML=`<b>${esc(w.w)}</b> <span class="ipa">${esc(w.ipa)}</span> – ${esc(w.vi)}`};
+setTimeout(()=>{},0)}};
+$('lm1').onclick=()=>{lMode=1;renderListen()};$('lm2').onclick=()=>{lMode=2;renderListen()};
+
+/* ---------- SPEAKING ---------- */
+let sMode=1,sIdx=0,qIdx=0;
+const showNote=m=>{$('snote').innerHTML=m;$('snote').classList.remove('hide')};
+if(!SR)showNote(errMsg('unsupported'));
+const renderSpeak=()=>{
+$('sm1').classList.toggle('on',sMode===1);$('sm2').classList.toggle('on',sMode===2);
+if(sMode===1){const [t,lv]=SPK[sIdx];
+$('sbody').innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${lv}</span><span class="mute">Câu ${sIdx+1}/${SPK.length}</span></div>
+<p class="target">${esc(t)}</p>
+<div class="row"><button class="mic" id="smic" aria-label="Bấm để nói">${micSvg}</button><button class="o" id="splay">Nghe mẫu</button><button class="o" id="sprev">Câu trước</button><button class="o" id="snext">Câu tiếp</button></div>
+<p class="mute" style="margin-top:10px">Bấm micro, đọc cả câu, rồi dừng lại để trang chấm điểm.</p>
+<div id="sres"></div>`;
+$('splay').onclick=()=>say(t,0.9);
+$('sprev').onclick=()=>{sIdx=(sIdx-1+SPK.length)%SPK.length;renderSpeak()};
+$('snext').onclick=()=>{sIdx=(sIdx+1)%SPK.length;renderSpeak()};
+$('smic').onclick=()=>record($('smic'),out=>{const r=scoreSentence(t,out);S.speak.push(r.total);S.speak=S.speak.slice(-50);mark();save();
+$('sres').innerHTML=`<div class="score">${ring(r.total)}<div class="meters">${meter('Chính xác',r.acc)}${meter('Trôi chảy',r.flu)}${meter('Độ rõ',r.cla)}</div></div>
+<p style="margin-top:12px"><b>${verdict(r.total)}</b></p>
+<div class="words">${r.al.T.map((w,i)=>`<span class="${r.al.ok[i]?'ok':'miss'}">${esc(w)}</span>`).join(' ')}</div>
+<p class="mute">Máy nghe được: “${esc(r.heard)}”. Từ gạch đỏ là từ bị thiếu hoặc phát âm chưa rõ.</p>`},e=>{$('sres').innerHTML=`<div class="note">${errMsg(e)}</div>`});
+}else{const [q,sample,keys]=QUE[qIdx];
+$('sbody').innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">Câu hỏi ${qIdx+1}/${QUE.length}</span><button class="o s" id="qplay">Nghe câu hỏi</button></div>
+<p class="target">${esc(q)}</p>
+<details style="margin-bottom:12px"><summary>Xem câu trả lời mẫu</summary><p style="margin-top:8px">${esc(sample)} <button class="o s" id="qsample">Nghe</button></p></details>
+<div class="row"><button class="mic" id="smic" aria-label="Bấm để nói">${micSvg}</button><button class="o" id="qnext">Câu hỏi khác</button></div>
+<p class="mute" style="margin-top:10px">Trả lời 2–3 câu. Trang chấm độ dài, độ trôi chảy, độ phong phú từ vựng và từ khoá liên quan.</p>
+<div id="sres"></div>`;
+$('qplay').onclick=()=>say(q,0.9);$('qsample').onclick=()=>say(sample,0.9);
+$('qnext').onclick=()=>{qIdx=(qIdx+1)%QUE.length;renderSpeak()};
+$('smic').onclick=()=>record($('smic'),out=>{const a=out.alts[0],w=toks(a.t),txt=norm(a.t);
+const len=Math.min(100,Math.round(w.length/25*100));
+const wpm=w.length/Math.max(out.dur,0.5)*60,flu=Math.round(wpm<40?wpm/40*60:wpm<90?60+(wpm-40)/50*40:100);
+const vari=w.length?Math.round(new Set(w).size/w.length*100):0;
+const kw=keys.filter(k=>txt.includes(k)),rel=Math.round(kw.length/keys.length*100);
+const total=Math.round(len*.3+flu*.3+vari*.2+rel*.2);S.speak.push(total);S.speak=S.speak.slice(-50);mark();save();
+$('sres').innerHTML=`<div class="score">${ring(total)}<div class="meters">${meter('Độ dài',len)}${meter('Trôi chảy',flu)}${meter('Từ vựng',vari)}${meter('Đúng ý',rel)}</div></div>
+<p style="margin-top:12px"><b>Bạn đã nói:</b> “${esc(a.t)}”</p><p class="mute">${w.length} từ · khoảng ${Math.round(wpm)} từ/phút${kw.length?' · từ khoá: '+kw.map(esc).join(', '):''}</p>`},e=>{$('sres').innerHTML=`<div class="note">${errMsg(e)}</div>`})}};
+$('sm1').onclick=()=>{sMode=1;renderSpeak()};$('sm2').onclick=()=>{sMode=2;renderSpeak()};
+
+/* ---------- IPA ---------- */
+let iCur='θ';
+const findIpa=s=>Object.values(IPA).flat().find(x=>x[0]===s);
+const renderChart=()=>{$('ipachart').innerHTML=Object.entries(IPA).map(([g,arr])=>`<h3>${g}</h3><div class="ipagrid">${arr.map(([s,ex])=>`<button class="sym ${s===iCur?'on':''} ${S.ipa[s]>=80?'done':''}" data-s="${s}" aria-label="Âm ${s}, ví dụ ${ex[0][0]}"><b>/${s}/</b><small>${ex[0][0]}</small></button>`).join('')}</div>`).join('')};
+const renderIpa=()=>{const [s,ex,tip]=findIpa(iCur);
+$('ipabody').innerHTML=`<div class="row" style="gap:18px"><div class="bigsym">/${s}/</div><div><span class="pill">Điểm cao nhất: ${S.ipa[s]!=null?S.ipa[s]:'–'}</span></div></div>
+<p style="margin-top:12px">${tip}</p>
+<div class="exw">${ex.map(([w,p],i)=>`<div class="card"><b>${w}</b><div class="ipa mute">${p}</div><div class="row" style="margin-top:8px;gap:6px"><button class="o s" data-say="${w}">Nghe</button><button class="s" data-rec="${i}">Chấm</button></div><div data-out="${i}" style="margin-top:8px"></div></div>`).join('')}</div>
+<p class="mute">Bấm "Chấm" rồi đọc đúng một từ đó. Từ 80 điểm trở lên là đạt.</p>`};
+$('ipachart').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;iCur=b.dataset.s;renderChart();renderIpa();say(findIpa(iCur)[1][0][0],0.8);if(innerWidth<820)$('ipabody').scrollIntoView({behavior:'smooth'})});
+const wordRec=(btn,word,outEl,onScore)=>{const orig=btn.textContent;btn.textContent='Đang nghe…';
+record(btn,out=>{const r=scoreWord(word,out);onScore&&onScore(r.total);mark();save();
+outEl.innerHTML=`<div class="row" style="gap:8px"><span class="ring" style="--v:${r.total};width:54px;height:54px"><b style="width:40px;height:40px;font-size:16px">${r.total}</b></span><span style="font-size:14px">${r.total>=80?'Đạt!':'Chưa đạt'}<br><span class="mute">Nghe được: “${esc(r.heard)}”</span></span></div>`;btn.textContent=orig},
+e=>{outEl.innerHTML=`<div class="note" style="font-size:14px">${errMsg(e)}</div>`;btn.textContent=orig})};
+$('ipabody').addEventListener('click',e=>{
+const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,0.8);return}
+const r=e.target.closest('[data-rec]');if(!r)return;const i=+r.dataset.rec,[sym,ex]=findIpa(iCur);
+wordRec(r,ex[i][0],$('ipabody').querySelector(`[data-out="${i}"]`),sc=>{S.ipa[sym]=Math.max(S.ipa[sym]||0,sc);save();renderChart();$('ipabody').querySelector('.pill').textContent='Điểm cao nhất: '+S.ipa[sym]})});
+$('pairs').innerHTML=PAIRS.map(([a,b,l],i)=>`<div class="card"><span class="pill">${l}</span><div class="row" style="margin-top:10px;justify-content:space-between">${[a,b].map((w,j)=>`<div><b style="font:700 22px Lexend,sans-serif">${w}</b><div class="row" style="gap:6px;margin-top:6px"><button class="o s" data-say="${w}">Nghe</button><button class="s" data-pr="${w}" data-id="p${i}${j}">Chấm</button></div><div id="po-p${i}${j}" style="margin-top:6px"></div></div>`).join('')}</div></div>`).join('');
+$('pairs').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,0.8);return}
+const r=e.target.closest('[data-pr]');if(r)wordRec(r,r.dataset.pr,$('po-'+r.dataset.id))});
+
+/* ---------- INIT ---------- */
+renderGrammar();renderVocab();renderReviewQ();renderHist();renderListen();renderSpeak();renderChart();renderIpa();route();
+}
+</script>
+</body>
+</html>
